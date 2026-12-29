@@ -8,8 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          git mv zwing-geneva-viso-interface.html index.html
+          mv -f zwing-geneva-viso-interface.html index.html
+          git add -A
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rename uploaded file to index.html"
+          git commit -m "Replace index.html with updated upload"
           git push
